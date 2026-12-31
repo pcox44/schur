@@ -59,11 +59,11 @@ table { width:100%; border-collapse:collapse; } td,th { border:3px solid var(--k
 <div class="row"><button id="can">Can this still be finished?</button><button id="more" class="main">Add the next number</button></div>
 <table id="best"></table>
 </aside><main class="stage"><div id="say" role="status"></div><div class="board" id="board"></div></main></div>
-<section class="ideas"><div><h2>What's going on</h2>
+<section class="ideas"><div><h2>What's Going On</h2>
 <p>The rule covers doubles too: 1 and 2 can't share a color, because 1 + 1 = 2.</p>
 <p>With a fixed number of colors you always get stuck eventually. Issai Schur proved it in 1916. The largest n that can be colored with k colors is the Schur number S(k): S(1) = 1, S(2) = 4, S(3) = 13, S(4) = 44.</p>
 <p>S(5) = 160 was only settled in 2017, with a computer proof that took up about two million gigabytes. Nobody knows S(6).</p></div>
-<div><h2>Try this</h2><ol><li>With 2 colors, get to 4. Then explain why 5 is impossible. Start with 1 red. What does that force?</li><li>With 3 colors, get to 13. Is there more than one way?</li><li>Before you use a third color, how far should the first two go?</li><li>If you color all the odd numbers red, why is red always safe?</li></ol></div></section>
+<div><h2>Try This</h2><ol><li>With 2 colors, get to 4. Then explain why 5 is impossible. Start with 1 red. What does that force?</li><li>With 3 colors, get to 13. Is there more than one way?</li><li>Before you use a third color, how far should the first two go?</li><li>If you color all the odd numbers red, why is red always safe?</li></ol></div></section>
 <script>
 const $=i=>document.getElementById(i), C=['#d9201f','#1769b5','#ffce2e','#161412','#1f7a3a'], INK=['#fff','#fff','#161412','#fff','#fff'], S={1:1,2:4,3:13,4:44,5:160};
 let k=3,n=13,brush=null,col=[],hist=[],best={}; try{best=JSON.parse(localStorage.getItem('schurLeaderboardAdd')||'{}')}catch(e){}
@@ -88,5 +88,6 @@ $('more').onclick=()=>{if(n<200){$('n').value=++n;draw()}};
 $('can').onclick=()=>{const s=$('say');if(clash()){return}const r=n>S[k]?false:finish();s.className=r===false?'bad':'';s.textContent=r===null?'Too many cases for me to check from here.':r?`Yes, you can still finish all ${n}.`:n>S[k]?`No. ${n} is past the limit for ${k} color${k>1?'s':''}.`:'No, this one is stuck. Undo and try something else.'};
 addEventListener('resize',()=>draw());document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;const d=+e.key;if(d>=0&&d<=k&&e.key!==' '){const f=document.activeElement,i=f&&f.parentNode===$('board')?+f.textContent:0;if(i&&d){hist.push([i,col[i]]);col[i]=d-1;draw();$('board').children[i-1].focus()}else{brush=d?d-1:null;draw()}}});draw();
 </script>
+<script src="https://pcox44.github.io/math/sims/guide.js" data-sim="schur"></script>
 </body>
 </html>
